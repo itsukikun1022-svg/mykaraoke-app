@@ -1,0 +1,356 @@
+/* ---------- 共通 ---------- */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:sans-serif;
+}
+
+body{
+
+    background:#f5f5f5;
+
+}
+
+/* ---------- 非表示 ---------- */
+
+.hidden{
+
+    display:none;
+
+}
+
+/* ---------- ヘッダー ---------- */
+
+header{
+
+    position:fixed;
+
+    top:0;
+    left:0;
+
+    width:100%;
+    height:60px;
+
+    background:#2196F3;
+
+    color:white;
+
+    display:flex;
+
+    align-items:center;
+
+    padding:0 15px;
+
+    z-index:1000;
+
+}
+
+header h1{
+
+    margin-left:15px;
+
+    font-size:22px;
+
+}
+
+#menuButton{
+
+    border:none;
+
+    background:none;
+
+    color:white;
+
+    font-size:28px;
+
+    cursor:pointer;
+
+}
+
+/* ---------- メニュー ---------- */
+
+nav{
+
+    position:fixed;
+
+    top:0;
+    left:0;
+
+    width:250px;
+    height:100%;
+
+    background:white;
+
+    padding-top:70px;
+
+    box-shadow:2px 0 10px rgba(0,0,0,.2);
+
+    z-index:1100;
+
+}
+
+nav button{
+
+    width:100%;
+
+    border:none;
+
+    background:white;
+
+    text-align:left;
+
+    padding:18px;
+
+    font-size:18px;
+
+    cursor:pointer;
+
+}
+
+nav button:hover{
+
+    background:#eeeeee;
+
+}
+
+/* ---------- 背景 ---------- */
+
+#overlay{
+
+    position:fixed;
+
+    inset:0;
+
+    background:rgba(0,0,0,.35);
+
+    z-index:1001;
+
+}
+
+/* ---------- ページ ---------- */
+
+section{
+
+    padding:80px 15px 20px;
+
+}
+
+/* ---------- 一覧 ---------- */
+
+.song{
+
+    background:white;
+
+    border-radius:12px;
+
+    padding:15px;
+
+    margin-bottom:12px;
+
+    cursor:pointer;
+
+    box-shadow:0 2px 6px rgba(0,0,0,.1);
+
+}
+
+.song-row{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+}
+
+.song strong{
+
+    font-size:18px;
+
+}
+
+.arrow{
+
+    font-size:24px;
+
+    color:#888;
+
+}
+
+/* ---------- フォーム ---------- */
+
+.form{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:15px;
+
+}
+
+input,
+select{
+
+    padding:12px;
+
+    border:1px solid #ccc;
+
+    border-radius:8px;
+
+    font-size:16px;
+
+}
+
+/* ---------- ボタン ---------- */
+
+button{
+
+    padding:12px;
+
+    border:none;
+
+    border-radius:8px;
+
+    cursor:pointer;
+
+}
+
+#saveSong,
+#saveContinue,
+#cancelRegister,
+#editSong{
+    background:#2196F3;
+
+    color:white;
+
+}
+
+#deleteSong{
+    background:#F44336;
+
+    color:white;
+}
+
+#backButton{
+
+    width:100%;
+
+    margin-top:12px;
+
+    font-size:16px;
+
+}
+
+#addSong,
+#editSong{
+
+    background:#2196F3;
+
+    color:white;
+
+}
+
+#deleteSong{
+
+    background:#f44336;
+
+    color:white;
+
+}
+
+#backButton{
+
+    background:#757575;
+
+    color:white;
+
+}
+
+/* ---------- 詳細 ---------- */
+
+#detailPage p{
+
+    margin:10px 0;
+
+    font-size:18px;
+
+}
+
+#detailTitle{
+
+    margin-top:20px;
+
+    font-size:28px;
+
+}
+
+#detailArtist{
+
+    color:#666;
+
+    margin-bottom:20px;
+
+}
+
+hr{
+
+    margin:20px 0;
+
+}
+
+#searchBox{
+
+    width:100%;
+
+    padding:12px;
+
+    margin-bottom:15px;
+
+    font-size:16px;
+
+    border-radius:10px;
+
+    border:1px solid #ccc;
+
+    box-sizing:border-box;
+
+}
+
+#titleSearch,
+#artistSearch{
+
+    width:100%;
+
+    padding:12px;
+
+    margin-bottom:10px;
+
+    border-radius:10px;
+
+    border:1px solid #ccc;
+
+    font-size:16px;
+
+    box-sizing:border-box;
+
+}
+
+.listButtons{
+
+    display:flex;
+
+    gap:10px;
+
+    margin-bottom:15px;
+
+}
+
+#sortButton,
+#filterButton{
+
+    flex:1;
+
+}

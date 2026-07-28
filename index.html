@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>持ち歌管理</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+
+<header>
+
+<button id="menuButton">☰</button>
+
+<h1>持ち歌管理</h1>
+
+</header>
+
+
+
+<!-- メニュー -->
+
+<nav id="menu" class="hidden">
+
+<button id="showMyPage">
+マイページ
+</button>
+
+<button id="showList">
+一覧
+</button>
+
+<button id="showRegister">
+曲を登録
+</button>
+
+<button id="showData">
+データ管理
+</button>
+
+</nav>
+
+
+
+
+<!-- 一覧画面 -->
+
+<section id="listPage">
+
+
+<h2>マイ歌一覧</h2>
+
+
+<div class="searchArea">
+
+<input
+id="titleSearch"
+type="text"
+placeholder="曲名で検索"
+autocomplete="off">
+
+
+<input
+id="artistSearch"
+type="text"
+placeholder="歌手名で検索"
+autocomplete="off">
+
+</div>
+
+
+
+<div class="toolbar">
+
+
+<select id="sortSelect">
+
+<option value="register">
+登録順
+</option>
+
+<option value="title">
+曲名順
+</option>
+
+<option value="artist">
+歌手順
+</option>
+
+<option value="dam">
+DAM点数順
+</option>
+
+<option value="joy">
+JOYSOUND点数順
+</option>
+
+</select>
+
+
+
+
+<select id="filterSelect">
+
+<option value="all">
+すべて表示
+</option>
+
+<option value="favorite">
+お気に入り
+</option>
+
+<option value="dam90">
+DAM 90点以上
+</option>
+
+<option value="joy90">
+JOYSOUND 90点以上
+</option>
+
+
+</select>
+
+
+</div>
+
+
+
+<div id="songList"></div>
+
+
+</section>
+
+
+
+
+
+<!-- マイページ -->
+<section id="myPage" class="hidden">
+
+<button id="myPageBack">
+← 一覧へ戻る
+</button>
+
+<h2>マイページ</h2>
+
+<div class="statusBox">
+
+
+<h3>登録曲数</h3>
+
+<p id="songCount">
+0曲
+</p>
+
+</div>
+
+<hr>
+
+<div class="statusBox">
+
+<h3>DAM</h3>
+
+
+<p>
+最高点：
+<span id="maxDam">
+-
+</span>
+</p>
+
+
+<p>
+平均点：
+<span id="avgDam">
+-
+</span>
+</p>
+
+</div>
+
+<hr>
+
+<div class="statusBox">
+
+<h3>JOYSOUND</h3>
+
+
+<p>
+最高点：
+<span id="maxJoy">
+-
+</span>
+</p>
+
+
+<p>
+平均点：
+<span id="avgJoy">
+-
+</span>
+</p>
+
+
+</div>
+
+</section>
+
+<section id="dataPage" class="hidden">
+
+<button id="dataBack">
+← 一覧へ戻る
+</button>
+
+<h2>データ管理</h2>
+
+<button id="exportData">
+バックアップ保存
+</button>
+
+<br><br>
+
+<input 
+type="file"
+id="importData"
+accept=".json">
+
+<button id="importButton">
+バックアップ復元
+</button>
+
+</section>
+<!-- 登録画面 -->
+
+<section id="registerPage" class="hidden">
+
+
+<h2 id="registerTitle">
+曲を登録
+</h2>
+
+
+
+<div class="form">
+
+
+<input 
+id="title"
+placeholder="曲名">
+
+
+<input
+id="artist"
+placeholder="歌手">
+
+
+
+<select id="key">
+
+<option value="-6">
+-6
+</option>
+
+<option value="-5">
+-5
+</option>
+
+<option value="-4">
+-4
+</option>
+
+<option value="-3">
+-3
+</option>
+
+<option value="-2">
+-2
+</option>
+
+<option value="-1">
+-1
+</option>
+
+<option value="±0" selected>
+±0
+</option>
+
+<option value="+1">
++1
+</option>
+
+<option value="+2">
++2
+</option>
+
+<option value="+3">
++3
+</option>
+
+<option value="+4">
++4
+</option>
+
+<option value="+5">
++5
+</option>
+
+<option value="+6">
++6
+</option>
+
+
+</select>
+
+
+
+<input
+type="number"
+step="0.001"
+min="0"
+max="100"
+id="dam"
+placeholder="DAM点数">
+
+
+
+<input
+type="number"
+step="0.001"
+min="0"
+max="100"
+id="joy"
+placeholder="JOYSOUND点数">
+
+
+
+
+<button id="saveSong">
+保存
+</button>
+
+
+<button id="saveContinue">
+保存して続けて登録
+</button>
+
+
+<button id="cancelRegister">
+キャンセル
+</button>
+
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+<!-- 詳細画面 -->
+
+<section id="detailPage" class="hidden">
+
+
+<button id="backButton">
+← 一覧へ戻る
+</button>
+
+
+
+<h2 id="detailTitle"></h2>
+
+
+<p id="detailArtist"></p>
+
+
+<hr>
+
+
+
+<p>
+<strong>キー</strong>
+</p>
+
+<p id="detailKey"></p>
+
+
+
+<p>
+<strong>DAM</strong>
+</p>
+
+<p id="detailDam"></p>
+
+
+
+<p>
+<strong>JOYSOUND</strong>
+</p>
+
+<p id="detailJoy"></p>
+
+
+
+<hr>
+
+
+
+<button id="favoriteButton">
+お気に入り
+</button>
+
+
+<button id="editSong">
+編集
+</button>
+
+
+<button id="deleteSong">
+削除
+</button>
+
+
+
+</section>
+
+
+
+
+<div id="overlay" class="hidden"></div>
+
+
+
+<script src="script.js"></script>
+
+
+</body>
+
+</html>
